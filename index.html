@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Finder</title>
+</head>
+<body>
+    
+<h1>Find a Service</h1>
+
+<p>Want to list your service? Chat us on WhatsApp</p>
+
+<button onclick="contactOwner()">Contact Us</button>
+
+<script>
+function contactOwner() {
+  window.open("https://wa.me/234YOURNUMBER", "_blank");
+}
+</script>
+
+<input id="search" placeholder="Search service..." oninput="displayServices()">
+<ul id="list"></ul>
+
+<script>
+let services = JSON.parse(localStorage.getItem("services")) || [];
+
+function displayServices() {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+
+  let searchValue = document.getElementById("search").value.toLowerCase();
+
+  services.forEach((item) => {
+    if (
+      item.name.toLowerCase().includes(searchValue) ||
+      item.service.toLowerCase().includes(searchValue)
+    ) {
+      let li = document.createElement("li");
+
+      let text = document.createElement("span");
+      text.textContent = item.name + " - " + item.service + " ";
+
+      let button = document.createElement("button");
+      button.textContent = "Chat on WhatsApp";
+
+      button.onclick = function() {
+        let url = "https://wa.me/" + item.phone;
+        window.open(url, "_blank");
+      };
+
+      li.appendChild(text);
+      li.appendChild(button);
+
+      list.appendChild(li);
+    }
+  });
+}
+
+function addService() {
+  let name = document.getElementById("name").value;
+  let service = document.getElementById("service").value;
+  let phone = document.getElementById("phone").value;
+
+  let newService = { name, service, phone };
+
+  services.push(newService);
+
+  localStorage.setItem("services", JSON.stringify(services));
+
+  displayServices();
+}
+
+displayServices();
+</script>
+
+</body>
+</html>
